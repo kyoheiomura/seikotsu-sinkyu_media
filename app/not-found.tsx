@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="container-page py-24 md:py-32">
+    <div className="container-page pt-24 md:pt-32">
       <h1 className="heading-bar text-[2rem] md:text-[3rem]">ページが見つかりません</h1>
       <p className="mt-6 text-sub">移動したか、削除された可能性があります。</p>
       <Link href="/sensei/" className="btn-primary mt-10">

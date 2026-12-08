@@ -16,6 +16,7 @@ export function CompareFieldsList({ data }: { data: SenseiCompareData }) {
           <dl className="mt-2 divide-y divide-line">
             {g.fields.map((f) => {
               const v = f.get(data);
+              if (v === undefined) return null;
               const values = Array.isArray(v) ? v : [v];
               return (
                 <div key={f.key} className="grid gap-1 py-3.5 md:grid-cols-[13rem_1fr] md:gap-6">

@@ -9,7 +9,7 @@ import { SITE } from "@/data/site";
 import { getAllSensei } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 import { seq } from "@/lib/reveal";
-import { toSummary } from "@/lib/view";
+import { toSummary, type SenseiSummary } from "@/lib/view";
 
 /*
  * トップは「掲載される先生」に向けたページ。探す機能は /sensei/ に置く。
@@ -203,7 +203,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="mt-16 md:mt-24">
-            <SenseiGrid people={examples} />
+            {examples.length === 1 ? <FirstInterview s={examples[0]} /> : <SenseiGrid people={examples} />}
           </div>
         </div>
       </section>
@@ -259,7 +259,7 @@ export default function Home() {
       </StickyScene>
 
       {/* 先生向けの案内は、いちばん下に小さく */}
-      <section aria-label="先生の方へ" className="bg-paper">
+      <section aria-label="先生の方へ" className="bg-paper" data-flush>
         <div className="container-page flex flex-col gap-4 border-b border-line py-10 md:flex-row md:items-center md:justify-between">
           <p className="text-[0.875rem] text-sub">
             <span className="eyebrow mb-1">For practitioners</span>
@@ -284,5 +284,58 @@ export default function Home() {
         }}
       />
     </>
+  );
+}
+
+/** 掲載が1人のあいだは、カードを並べずに1本を大きく見せる */
+function FirstInterview({ s }: { s: SenseiSummary }) {
+  return (
+    <article className="group relative grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
+      <div className="md:col-span-7">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-mist" data-reveal="photo">
+          <Image
+            src={s.photo.src}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 58vw, 100vw"
+            style={{ objectPosition: s.photo.focus }}
+            className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+          />
+        </div>
+      </div>
+      <div className="md:col-span-5" data-reveal-group>
+        <p className="flex items-baseline gap-4">
+          <span className="font-serif text-4xl text-accent md:text-5xl" data-reveal="rise">
+            <span className="reveal-ink">01</span>
+          </span>
+          <span className="eyebrow !normal-case !tracking-[0.12em]" data-reveal="fade">
+            The first interview.
+          </span>
+        </p>
+        <span aria-hidden="true" className="mt-5 block h-px w-full bg-accent/35" data-reveal="line" />
+        <RevealTitle
+          as="p"
+          lines={[`「${s.catchphrase}」`]}
+          className="mt-6 font-serif text-[1.5rem] leading-[1.7] md:text-[1.875rem]"
+        />
+        <div className="mt-8 flex flex-col gap-1 text-[0.8125rem]" data-reveal="fade">
+          <h3 className="font-sans text-base font-medium tracking-[0.04em]">
+            <Link href={`/sensei/${s.slug}/`} className="after:absolute after:inset-0 after:content-['']">
+              {s.name}
+              <span className="ml-0.5 text-[0.8em] font-normal">さん</span>
+              <span className="sr-only">のインタビューを読む</span>
+            </Link>
+            <span className="ml-2 text-xs font-normal text-sub">{s.typeLabel}</span>
+          </h3>
+          <p className="text-xs text-sub">
+            {s.clinicName}（{s.areaLabel}）
+          </p>
+        </div>
+        <p className="link-quiet mt-8" data-reveal="fade">
+          インタビューを読む
+          <ArrowRight size={14} />
+        </p>
+      </div>
+    </article>
   );
 }

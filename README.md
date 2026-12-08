@@ -22,7 +22,7 @@ Next.js（App Router・全ページ静的生成）／TypeScript／Tailwind CSS v
 | `npm run check:titles` | ビルド後の全ページの title に「整体」か「鍼灸」が入っているか |
 | `npm run typecheck` | 型チェック |
 | `node scripts/make-dummy-images.mjs` | 写真のプレースホルダー（SVG）を作り直す |
-| `bash scripts/generate-photos.sh` | 架空の先生の写真を AI 生成（Codex。内容を確認してから手動で実行） |
+| `bash scripts/generate-photos.sh` | トップページ用のイメージ写真（顔なし）を AI 生成（Codex。内容を確認してから手動で実行） |
 
 ## 先生・院を追加する
 
@@ -54,7 +54,7 @@ scripts/             lint・title 検査・画像
 
 ## 公開前にやること
 
-- `data/site.ts` の `isDummyContent` を `false` にする（robots.txt の全面ブロックとダミー表示が外れる）
+- 掲載する先生に原稿を確認してもらう
+- `data/site.ts` の `isDummyContent` を `false` にする（robots.txt の全面ブロックが外れる）
 - `NEXT_PUBLIC_SITE_URL` を本番ドメインに設定する
-- ダミーの先生・院（`content/`）と写真を差し替える
 - プライバシーポリシーを確定する

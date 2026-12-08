@@ -35,7 +35,8 @@ function formatIssues(file: string, error: z.ZodError) {
 
 /** 全コンテンツを読み、検証する。1件でも不正があれば全件まとめて例外にする */
 export function loadContent(): Store {
-  if (cache) return cache;
+  // 開発中は毎回読み直す（原稿を直してもサーバーを再起動しないと反映されなかったため）
+  if (cache && process.env.NODE_ENV === "production") return cache;
   const errors: string[] = [];
 
   const clinics: ClinicEntry[] = [];

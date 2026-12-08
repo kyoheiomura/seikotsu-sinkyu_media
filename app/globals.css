@@ -202,6 +202,57 @@
     background: var(--color-ink);
     color: #fff;
   }
+  /* LINE のボタン：かざすと LINE の黄緑に */
+  .btn-outline.btn-line {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  .btn-outline.btn-line:hover {
+    background: #06c755;
+    border-color: #06c755;
+    color: #fff;
+  }
+  /* Instagram のリンクカード：かざすと Instagram のグラデーションに */
+  .ig-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .ig-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(45deg, #ffd776 0%, #f58529 25%, #dd2a7b 50%, #8134af 75%, #515bd4 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .ig-card:hover,
+  .ig-card:focus-visible {
+    border-color: transparent;
+    color: #fff;
+  }
+  .ig-card:hover::before,
+  .ig-card:focus-visible::before {
+    opacity: 1;
+  }
+  .ig-card:hover small,
+  .ig-card:hover .ig-arrow,
+  .ig-card:focus-visible small,
+  .ig-card:focus-visible .ig-arrow {
+    color: #fff;
+  }
+  .ig-card:hover svg.ig-glyph rect,
+  .ig-card:hover svg.ig-glyph circle,
+  .ig-card:focus-visible svg.ig-glyph rect,
+  .ig-card:focus-visible svg.ig-glyph circle {
+    stroke: #fff;
+  }
+  .ig-card:hover svg.ig-glyph circle:last-child,
+  .ig-card:focus-visible svg.ig-glyph circle:last-child {
+    fill: #fff;
+    stroke: none;
+  }
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
@@ -257,6 +308,161 @@
   .interview p {
     line-height: 2.1;
   }
+  .interview a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  /* 縦長の写真2枚を横並びに */
+  .interview .iv-photorow {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .interview .iv-photorow > figure {
+    margin: 0 !important;
+    max-width: none;
+  }
+  @media (min-width: 640px) {
+    .interview .iv-photorow {
+      grid-template-columns: 1fr 1fr;
+      max-width: 46rem;
+      margin-inline: auto;
+    }
+  }
+  /* 大事な部分：黄色の下線（蛍光ペン） */
+  .interview .iv-mark {
+    background: linear-gradient(transparent 62%, #ffe66b 62%);
+    color: inherit;
+    font-weight: 700;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* 章の見出し：左に太い帯、下に罫線、太めの明朝。どこから章が始まるか一目で分かるように */
+  .interview h3.iv-section {
+    position: relative;
+    margin-top: 4.5em;
+    margin-bottom: 1.6em;
+    border-bottom: 2px solid var(--color-line);
+    padding: 0.1em 0 0.75em 1.05em;
+    font-size: 1.4375rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+  .interview h3.iv-section::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25em;
+    bottom: 0.9em;
+    width: 6px;
+    border-radius: 3px;
+    background: var(--color-accent);
+  }
+  /* 下の罫線の左端だけ、強調色に */
+  .interview h3.iv-section::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 5rem;
+    height: 2px;
+    background: var(--color-accent);
+  }
+  @media (min-width: 768px) {
+    .interview h3.iv-section {
+      font-size: 1.875rem;
+    }
+  }
+  /* 本人の発言 */
+  .interview .iv-voice {
+    border-left: 3px solid var(--color-accent-bright);
+    background: var(--color-mist);
+    padding: 1.25em 1.4em;
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-weight: 500;
+  }
+  .interview .iv-voice > * + * {
+    margin-top: 0.9em;
+  }
+  .interview .iv-voice p {
+    line-height: 2;
+  }
+  /* 囲み（読んでほしい人・歩み・考え方） */
+  .interview .iv-box {
+    margin-top: 2.5em;
+    margin-bottom: 2.5em;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 1.5em 1.5em 1.6em;
+  }
+  .interview .iv-box > * + * {
+    margin-top: 0.9em;
+  }
+  .interview .iv-box-label {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    padding: 0.2em 1em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.8;
+    color: var(--color-accent-deep);
+  }
+  .interview .iv-box p,
+  .interview .iv-box li {
+    font-size: 0.9375rem;
+    line-height: 1.95;
+  }
+  .interview .iv-box ul > li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+  .interview .iv-box ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.2em;
+    top: 0.85em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: var(--color-accent-bright);
+  }
+  .interview .iv-box ul > li + li,
+  .interview .iv-route ol > li + li {
+    margin-top: 0.5em;
+  }
+  .interview .iv-route ol {
+    counter-reset: route;
+  }
+  .interview .iv-route ol > li {
+    counter-increment: route;
+    position: relative;
+    padding-left: 2.6em;
+  }
+  .interview .iv-route ol > li::before {
+    content: counter(route, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-accent);
+  }
+  .interview .iv-point {
+    border-color: transparent;
+    background: var(--color-accent-soft);
+  }
+  .interview .iv-point .iv-box-label {
+    background: var(--color-paper);
+  }
+  .interview .iv-point-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem !important;
+    line-height: 1.7 !important;
+  }
 }
 
 /*
@@ -279,6 +485,44 @@
   opacity: 0;
   transform: translate3d(0, 22px, 0);
   filter: blur(12px);
+}
+
+/* quick：記事の本文用。ぼかさず、短く浮かび上がる。読むのを待たせない */
+/* 動く距離は大きく、でも最初の 0.2 秒でほぼ読める位置まで来る（expo の減速） */
+[data-reveal="quick"] {
+  transition:
+    opacity 0.45s ease,
+    transform 0.75s var(--ease-out-expo);
+}
+.reveal-ready [data-reveal="quick"][data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+/* 本人の言葉は、左から差し込むように */
+.reveal-ready .interview .iv-voice[data-reveal="quick"][data-reveal-state="pending"] {
+  transform: translate3d(-22px, 0, 0);
+}
+/* 囲みと大きな引用は、少し小さいところから広がりながら */
+.reveal-ready .interview :is(.iv-box, blockquote:not(.iv-voice))[data-reveal="quick"][data-reveal-state="pending"] {
+  transform: translate3d(0, 26px, 0) scale(0.985);
+}
+/* 記事の中：引用や囲みは箱ごと現れるので、中の段落は個別に隠さない */
+.reveal-ready .interview :is(.iv-voice, .iv-box) [data-reveal="quick"][data-reveal-state="pending"] {
+  opacity: 1;
+  transform: none;
+}
+/* 記事の中の見出しと写真は、ほかの面より速く現れる */
+.interview [data-reveal="title"] .reveal-ink {
+  transition-duration: 0.7s;
+}
+.interview [data-reveal="photo"] {
+  transition-duration: 0.9s;
+}
+.interview [data-reveal="photo"] img {
+  transition-duration: 1.2s;
+}
+.interview [data-reveal="photo"]::after {
+  transition: opacity 0.7s ease 0.1s;
 }
 
 /* title：1行ずつ、左から筆で書くように。少し下から浮かぶ */

@@ -24,6 +24,11 @@ const yen = z.number().int().nonnegative();
 export const PhotoSchema = z.object({
   src: z.string().startsWith("/images/", "public/images/ 以下のパスを書く"),
   alt: z.string().min(10, "写真の内容が分かる alt を10字以上で書く"),
+  // 切り抜くときに残したい位置（CSS の object-position。例: "70% 0%" ＝ 右寄り・上端）
+  focus: z
+    .string()
+    .regex(/^\d{1,3}% \d{1,3}%$/, '"70% 0%" の形で書く')
+    .optional(),
 });
 
 export const SenseiSchema = z
@@ -33,6 +38,22 @@ export const SenseiSchema = z
     nameKana: kana,
     photo: PhotoSchema,
     catchphrase: text(32),
+    // 記事の見出しと副題（インタビュー本文の頭に出す。なければ「インタビュー」）
+    headline: text(60).optional(),
+    subhead: text(90).optional(),
+    // Instagram のアカウント名（@ なし）。記事の頭と終わりにリンクを出す
+    instagram: z
+      .string()
+      .regex(/^[A-Za-z0-9_.]{1,30}$/, "@ を付けずにアカウント名だけ書く")
+      .optional(),
+    // 2つ目の Instagram（テーマ別のアカウントなど）。記事の終わりに、上のリンクと並べて出す
+    instagramSub: z
+      .object({
+        handle: z.string().regex(/^[A-Za-z0-9_.]{1,30}$/, "@ を付けずにアカウント名だけ書く"),
+        label: text(30),
+      })
+      .strict()
+      .optional(),
     types: z.array(z.enum(["seitai", "shinkyu"])).min(1),
     licenses: z.array(z.enum(LICENSES)).default([]),
     otherQualifications: z.array(text(40)).default([]),
@@ -49,16 +70,19 @@ export const SenseiSchema = z
         why: text(60),
         belief: text(60),
         approach: text(80),
-        pressure: z.enum(PRESSURES),
+        // ↓ optional の項目は、本人に確認できたものだけ書く（未確認なら行ごと出さない）
+        pressure: z.enum(PRESSURES).optional(),
         methods: z.array(text(30)).min(1).max(6),
-        talkStyle: z.enum(TALK_STYLES),
+        talkStyle: z.enum(TALK_STYLES).optional(),
         explanation: text(60),
-        firstVisit: z.object({
-          counselingMin: z.number().int().positive(),
-          treatmentMin: z.number().int().positive(),
-        }),
-        visitPace: text(60),
-        selfCare: z.boolean(),
+        firstVisit: z
+          .object({
+            counselingMin: z.number().int().positive(),
+            treatmentMin: z.number().int().positive(),
+          })
+          .optional(),
+        visitPace: text(60).optional(),
+        selfCare: z.boolean().optional(),
         concerns: z.array(z.enum(CONCERN_SLUGS)).min(1).max(5),
         notFor: text(80),
         gender: z.enum(["女性", "男性"]).optional(),
@@ -98,15 +122,25 @@ export const ClinicSchema = z
     address: z.object({
       prefSlug: z.string(),
       citySlug: z.string(),
-      line: text(60),
+      // 番地。個室サロンなど、住所を公開していない院は書かない（エリアと最寄り駅だけ出る）
+      line: text(60).optional(),
       building: text(40).optional(),
     }),
     stations: z
-      .array(z.object({ line: text(20), name: text(20), walkMin: z.number().int().positive() }))
+      .array(
+        z.object({
+          line: text(20),
+          name: text(20),
+          walkMin: z.number().int().positive(),
+          kind: z.enum(["駅", "バス停"]).default("駅"), // バスで行く院は バス停
+          from: text(40).optional(), // 例: JR宇治駅・近鉄大久保駅から
+        }),
+      )
       .min(1),
+    // 受付時間。決まった時間を公開していない院（完全予約制など）は空にして、hoursNote に書く
     hours: z
       .array(z.object({ days: z.array(z.enum(WEEKDAYS)).min(1), open: time, close: time }))
-      .min(1),
+      .default([]),
     hoursNote: text(80).optional(),
     booking: z
       .object({

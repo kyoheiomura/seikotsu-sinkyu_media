@@ -24,7 +24,7 @@ export default function SenseiListPage() {
   return (
     <>
       <Breadcrumbs items={[{ href: "/sensei/", label: "先生を探す" }]} />
-      <div className="container-page pb-8 pt-10 md:pt-14">
+      <div className="container-page pt-10 md:pt-14">
         <h1 className="heading-bar text-[2rem] md:text-[3rem]">先生を探す</h1>
         <p className="mt-4 text-sub">
           {people.length}人の整体師・鍼灸師に話を聞きました。星やランキングはありません。気になる先生から、読んでみてください。

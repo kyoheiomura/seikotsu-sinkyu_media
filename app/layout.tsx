@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           本文へ移動
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" className="pb-28 has-[>[data-flush]]:pb-0 md:pb-44 md:has-[>[data-flush]]:pb-0">{children}</main>
         <Footer />
         <RevealProvider />
         <SmoothScroll />

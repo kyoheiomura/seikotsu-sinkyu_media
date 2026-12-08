@@ -40,7 +40,9 @@ export function formatYen(n: number) {
 }
 
 export function stationLabel(c: Clinic) {
-  return c.stations.map((s) => `${s.line} ${s.name}駅 徒歩${s.walkMin}分`).join("／");
+  return c.stations
+    .map((s) => `${s.line} ${s.name}${s.kind} 徒歩${s.walkMin}分${s.from ? `（${s.from}）` : ""}`)
+    .join("／");
 }
 
 /** 「月・火・木 10:00〜20:00」の形に */
@@ -62,7 +64,7 @@ export type SenseiSummary = {
   name: string;
   nameKana: string;
   catchphrase: string;
-  photo: { src: string; alt: string };
+  photo: { src: string; alt: string; focus?: string };
   types: Sensei["types"];
   typeLabel: string;
   areaLabel: string;
@@ -72,8 +74,8 @@ export type SenseiSummary = {
   areaCode: number;
   concerns: string[];
   gender?: string;
-  pressure: string;
-  talkStyle: string;
+  pressure?: string;
+  talkStyle?: string;
   features: string[];
   weekend: boolean;
   evening: boolean;
@@ -93,7 +95,7 @@ export function toSummary(s: SenseiEntry): SenseiSummary {
     photo: s.photo,
     types: s.types,
     typeLabel: typeLabel(s.types),
-    areaLabel: main.label,
+    areaLabel: main.fullLabel,
     clinicName: clinics[0].name,
     prefSlug: main.pref.slug,
     citySlugs: clinics.map((c) => c.address.citySlug),

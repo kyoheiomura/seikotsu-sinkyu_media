@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/data/site";
 
 export default function robots(): MetadataRoute.Robots {
-  // ダミー掲載のあいだは検索エンジンに載せない
+  // 公開前（先生の確認が済むまで）は検索エンジンに載せない
   if (SITE.isDummyContent) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }

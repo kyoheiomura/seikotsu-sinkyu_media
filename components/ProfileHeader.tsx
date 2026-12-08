@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ChevronRight, HeartHandIcon, HomeIcon, NoteIcon, TargetIcon } from "@/components/icons";
+import { ChevronRight, HomeIcon, NoteIcon } from "@/components/icons";
 import type { SenseiCompareData } from "@/lib/view";
 
 /**
@@ -20,17 +20,17 @@ export function ProfileHeader({
 }) {
   const base = mode === "preview" ? `/sensei/${d.slug}/` : "";
   const Name = mode === "page" ? "h1" : "h3";
-  const rows: [string, string][] = [
+  const style = [d.compare.pressure && `刺激は${d.compare.pressure}`, d.compare.talkStyle].filter(Boolean).join("・");
+  const rows = ([
     ["所在地", [...new Set(d.clinics.map((c) => c.area))].join("、")],
     ["施術の特徴", d.compare.feature],
     ["手技・道具", d.compare.methods.join("・")],
     ["大切にしていること", d.compare.belief],
-    ["施術スタイル", `刺激は${d.compare.pressure}・${d.compare.talkStyle}`],
-  ];
+    ["施術スタイル", style],
+  ] as [string, string][]).filter(([, v]) => v);
   const learn = [
-    { href: `${base}#fields`, label: "先生が大切にしていること", Icon: TargetIcon },
-    { href: `${base}#interview`, label: "施術に込める想い", Icon: NoteIcon },
-    { href: `${base}#cf-practice`, label: "来院する方との向き合い方", Icon: HeartHandIcon },
+    { href: `${base}#interview`, label: "インタビューを読む", Icon: NoteIcon },
+    { href: `${base}#visit`, label: "院の場所・料金・予約", Icon: HomeIcon },
   ];
 
   return (
@@ -41,7 +41,7 @@ export function ProfileHeader({
             <HomeIcon size={18} className="text-accent" />
             インタビュー
             <ChevronRight size={14} className="text-sub" />
-            {d.name} 先生
+            {d.name}さん
           </p>
         ) : (
           <span />
@@ -60,13 +60,17 @@ export function ProfileHeader({
             sizes="(min-width: 768px) 272px, 100vw"
             priority={mode === "page"}
             unoptimized={d.photo.src.endsWith(".svg")}
+            style={{ objectPosition: d.photo.focus }}
             className="object-cover"
           />
         </div>
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <Name className="text-2xl font-medium md:text-[1.75rem]">{d.name}</Name>
+            <Name className="text-2xl font-medium md:text-[1.75rem]">
+              {d.name}
+              <span className="ml-1 text-[0.6em] font-normal">さん</span>
+            </Name>
             {d.licenses.length > 0 && <span className="text-xs text-sub">{d.licenses.join("・")}</span>}
           </div>
           <p className="mt-1 text-sm text-sub">
@@ -89,8 +93,8 @@ export function ProfileHeader({
           {actions && <div className="mt-5 flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
 
-        <nav aria-label={`${d.name}さんのインタビューでわかること`}>
-          <p className="text-[0.9375rem] font-medium">インタビューでわかること</p>
+        <nav aria-label={`${d.name}さんのページの内容`}>
+          <p className="text-[0.9375rem] font-medium">このページの内容</p>
           <ul className="mt-3">
             {learn.map(({ href, label, Icon }) => (
               <li key={href} className="border-b border-line">
