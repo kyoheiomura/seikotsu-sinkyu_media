@@ -38,7 +38,7 @@ export const PRESSURES = ["やさしめ", "中くらい", "しっかり", "相�
 export const TALK_STYLES = ["静かに受けたい人向け", "話しながら", "相手に合わせる"] as const;
 export const ROLES = ["院長", "スタッフ", "業務委託"] as const;
 
-export const CLINIC_KINDS = ["整体院", "鍼灸院", "鍼灸整骨院", "施術室", "その他"] as const;
+export const CLINIC_KINDS = ["整体院", "鍼灸院", "鍼灸整体院", "鍼灸整骨院", "施術室", "その他"] as const;
 export const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日", "祝"] as const;
 export const FEATURES = [
   "個室",

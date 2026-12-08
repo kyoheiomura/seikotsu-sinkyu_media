@@ -10,7 +10,8 @@ export type CompareField = {
   key: string;
   label: string;
   kind: "short" | "long" | "list";
-  get: (d: SenseiCompareData) => FieldValue;
+  /** undefined を返した項目は表示しない（本人に未確認の項目） */
+  get: (d: SenseiCompareData) => FieldValue | undefined;
 };
 export type CompareGroup = { key: string; label: string; fields: CompareField[] };
 
@@ -60,6 +61,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         label: "初回の時間",
         kind: "short",
         get: (d) =>
+          d.compare.firstVisit &&
           `問診${d.compare.firstVisit.counselingMin}分＋施術${d.compare.firstVisit.treatmentMin}分`,
       },
       { key: "pace", label: "通うペースの考え方", kind: "long", get: (d) => d.compare.visitPace },
@@ -67,7 +69,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         key: "selfCare",
         label: "セルフケアの提案",
         kind: "short",
-        get: (d) => (d.compare.selfCare ? "あり" : "なし"),
+        get: (d) => (d.compare.selfCare === undefined ? undefined : d.compare.selfCare ? "あり" : "なし"),
       },
       { key: "concerns", label: "よく受ける相談", kind: "list", get: (d) => d.compare.concernLabels },
     ],
@@ -90,7 +92,7 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         kind: "list",
         get: (d) => (d.features.length ? d.features : ["特になし"]),
       },
-      { key: "gender", label: "先生の性別", kind: "short", get: (d) => d.gender ?? "非公開" },
+      { key: "gender", label: "先生の性別", kind: "short", get: (d) => d.gender },
       {
         key: "price",
         label: "料金（税込）",

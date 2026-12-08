@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CompareFieldsList } from "@/components/CompareFieldsList";
+import { InstagramCard, InstagramPill } from "@/components/Instagram";
 import { JsonLd } from "@/components/JsonLd";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { SenseiGrid } from "@/components/SenseiCard";
@@ -9,7 +9,7 @@ import { SITE } from "@/data/site";
 import { clinicsOf, getAllSensei, getSensei } from "@/lib/content";
 import { renderInterview } from "@/lib/mdx";
 import { pageMeta } from "@/lib/meta";
-import { areaOf, formatMonth, formatYen, hoursLabel, stationLabel, toCompareData, toSummary, typeLabel } from "@/lib/view";
+import { areaOf, formatYen, hoursLabel, stationLabel, toCompareData, toSummary, typeLabel } from "@/lib/view";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,7 +52,7 @@ export default async function SenseiPage({ params }: Props) {
       <Breadcrumbs
         items={[
           { href: "/sensei/", label: "インタビュー" },
-          { href: `/sensei/${s.slug}/`, label: `${s.name} 先生` },
+          { href: `/sensei/${s.slug}/`, label: `${s.name}さん` },
         ]}
       />
 
@@ -61,25 +61,26 @@ export default async function SenseiPage({ params }: Props) {
           <ProfileHeader d={data} mode="page" />
         </div>
 
-        <section id="fields" aria-labelledby="fields-title" className="container-page scroll-mt-24 pt-24 md:pt-36">
-          <h2 id="fields-title" className="heading-bar text-[1.5rem] md:text-[2rem]">
-            {s.name}さんの施術スタイル
-          </h2>
-          <p className="mt-3 text-[0.8125rem] text-sub">
-            刺激の強さや施術中の会話、初回の進め方、通うペースの考え方など、会う前に知っておきたいことをまとめています。
-          </p>
-          <div className="card mt-6 p-5 md:p-10">
-            <CompareFieldsList data={data} />
-          </div>
-        </section>
-
         <section id="interview" aria-labelledby="interview-title" className="container-page scroll-mt-24 pt-24 md:pt-36">
-          <div className="container-text mx-auto">
-            <h2 id="interview-title" className="heading-bar text-[1.5rem] md:text-[2rem]">
-              インタビュー
+          <div className="mx-auto max-w-[55rem]">
+            <p className="eyebrow" data-reveal="quick">Interview</p>
+            <h2 id="interview-title" data-reveal="quick" className="mt-4 font-serif text-[1.625rem] leading-[1.6] font-medium tracking-[0.03em] md:text-[2.25rem]">
+              {s.headline ?? "インタビュー"}
             </h2>
-            <p className="mt-3 text-[0.8125rem] text-sub">取材 {formatMonth(s.interviewedAt)}</p>
-            <div className="interview mt-8">{interview}</div>
+            {s.subhead && <p data-reveal="quick" className="mt-5 text-[0.9375rem] leading-[1.9] text-sub">―{s.subhead}―</p>}
+            <div data-reveal="quick" className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <p className="text-[0.8125rem] text-sub">
+                {clinics[0].name}（{main.fullLabel}） {s.name}さん
+              </p>
+              {s.instagram && <InstagramPill handle={s.instagram} />}
+            </div>
+            <div className="interview mt-10">{interview}</div>
+            {s.instagram && (
+              <div className="mt-12 grid gap-3" data-reveal="quick">
+                <InstagramCard handle={s.instagram} label={`${s.name.split(/[ 　]/)[0]}さんのInstagramはこちら`} />
+                {s.instagramSub && <InstagramCard handle={s.instagramSub.handle} label={s.instagramSub.label} />}
+              </div>
+            )}
           </div>
         </section>
 
@@ -103,13 +104,19 @@ export default async function SenseiPage({ params }: Props) {
                     {c.address.building && ` ${c.address.building}`}
                   </Row>
                   <Row label="最寄り駅">{stationLabel(c)}</Row>
-                  <Row label="受付時間">
-                    {hoursLabel(c)}
-                    {c.hoursNote && <span className="block text-sub">{c.hoursNote}</span>}
-                  </Row>
+                  {c.hours.length > 0 ? (
+                    <Row label="受付時間">
+                      {hoursLabel(c)}
+                      {c.hoursNote && <span className="block text-sub">{c.hoursNote}</span>}
+                    </Row>
+                  ) : (
+                    c.hoursNote && <Row label="受付時間">{c.hoursNote}</Row>
+                  )}
                   {i === 0 && (
                     <Row label="料金（税込）">
-                      初回 {formatYen(s.compare.price.firstVisit)}／2回目以降 {formatYen(s.compare.price.regular)}
+                      {/* regular が 0 の先生は、2回目以降の額が人によって違う（note に書く） */}
+                      初回 {formatYen(s.compare.price.firstVisit)}
+                      {s.compare.price.regular > 0 && <>／2回目以降 {formatYen(s.compare.price.regular)}</>}
                       {s.compare.price.note && <span className="block text-sub">{s.compare.price.note}</span>}
                     </Row>
                   )}
@@ -118,7 +125,8 @@ export default async function SenseiPage({ params }: Props) {
                 <div className="mt-6 flex flex-wrap gap-3">
                   {c.booking.url && (
                     <a href={c.booking.url} target="_blank" rel="noopener" className="btn-outline">
-                      院のサイトで予約方法を見る<span aria-hidden="true">↗</span>
+                      {c.booking.url.includes("instagram.com") ? "Instagramで予約方法を見る" : "院のサイトで予約方法を見る"}
+                      <span aria-hidden="true">↗</span>
                       <span className="sr-only">（新しいタブで開きます）</span>
                     </a>
                   )}
@@ -128,7 +136,7 @@ export default async function SenseiPage({ params }: Props) {
                     </a>
                   )}
                   {c.booking.line && (
-                    <a href={c.booking.line} target="_blank" rel="noopener" className="btn-outline">
+                    <a href={c.booking.line} target="_blank" rel="noopener" className="btn-outline btn-line">
                       LINEで問い合わせる<span aria-hidden="true">↗</span>
                       <span className="sr-only">（新しいタブで開きます）</span>
                     </a>
@@ -141,17 +149,6 @@ export default async function SenseiPage({ params }: Props) {
             予約は各院で受け付けています。
           </p>
         </section>
-
-        <footer className="container-page pt-12">
-          <div className="space-y-1.5 rounded-xl bg-mist p-5 text-xs leading-relaxed text-sub md:p-6">
-            <p>
-              取材 {formatMonth(s.interviewedAt)}／聞き手 {s.interviewer}
-              {s.photographer && `／撮影 ${s.photographer}`}
-            </p>
-            <p>掲載している情報は{formatMonth(s.verifiedAt)}に確認したものです。料金や受付時間は変わることがあります。</p>
-            <p>感じ方には個人差があります。強い痛み・しびれ・発熱などがあるときは、まず医療機関を受診してください。</p>
-          </div>
-        </footer>
       </article>
 
       {related.length > 0 && (
@@ -169,7 +166,7 @@ export default async function SenseiPage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: `${s.name}さんインタビュー「${s.catchphrase}」`,
+          headline: s.headline ?? `${s.name}さんインタビュー「${s.catchphrase}」`,
           datePublished: s.publishedAt.toISOString(),
           dateModified: (s.updatedAt ?? s.publishedAt).toISOString(),
           image: `${SITE.url}${s.photo.src}`,

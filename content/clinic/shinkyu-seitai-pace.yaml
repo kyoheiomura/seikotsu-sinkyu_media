@@ -1,0 +1,25 @@
+# 出典: 院の公式サイト https://nishio-sports.studio.site/ （2026-11-26 確認）
+slug: shinkyu-seitai-pace
+name: 鍼灸整体PACE
+nameKana: しんきゅうせいたいぺーす
+kind: 鍼灸整体院
+address:
+  prefSlug: kyoto
+  citySlug: uji
+  line: 広野町小根尾138-60
+stations:
+  - line: 京阪バス
+    name: 小根尾
+    kind: バス停
+    walkMin: 1
+    from: JR宇治駅・近鉄大久保駅から
+hours:
+  - days: [月, 火, 水, 木, 金, 土]
+    open: "09:00"
+    close: "21:00"
+hoursNote: 21:00が最終受付。日曜・祝日は休み。完全予約制。駐車1台、駐輪は院の前に可
+booking:
+  url: https://nishio-sports.studio.site/
+  line: https://page.line.me/813lbuaz
+features: [駐車場]
+verifiedAt: 2026-11-26

@@ -54,9 +54,13 @@ export default async function ClinicPage({ params }: Props) {
         </h2>
         <dl className="mt-8 divide-y divide-line border-y border-line">
           {[
-            ["住所", `${area.fullLabel}${c.address.line}${c.address.building ? ` ${c.address.building}` : ""}`],
+            ["住所", `${area.fullLabel}${c.address.line ?? ""}${c.address.building ? ` ${c.address.building}` : ""}`],
             ["最寄り駅", stationLabel(c)],
-            ["受付時間", hoursLabel(c) + (c.hoursNote ? `（${c.hoursNote}）` : "")],
+            ...(c.hours.length > 0
+              ? [["受付時間", hoursLabel(c) + (c.hoursNote ? `（${c.hoursNote}）` : "")]]
+              : c.hoursNote
+                ? [["受付時間", c.hoursNote]]
+                : []),
             ["設備・対応", c.features.length ? c.features.join("・") : "特になし"],
             ...(c.insurance ? [["健康保険", c.insurance]] : []),
             ["予約", [c.booking.phone && `電話 ${c.booking.phone}`, c.booking.url && "院のサイト", c.booking.line && "LINE"].filter(Boolean).join("／")],
@@ -70,7 +74,8 @@ export default async function ClinicPage({ params }: Props) {
         {c.booking.url && (
           <p className="mt-6">
             <a href={c.booking.url} target="_blank" rel="noopener" className="btn-outline">
-              院のサイトで予約方法を見る<span aria-hidden="true">↗</span>
+              {c.booking.url.includes("instagram.com") ? "Instagramで予約方法を見る" : "院のサイトで予約方法を見る"}
+                      <span aria-hidden="true">↗</span>
               <span className="sr-only">（新しいタブで開きます）</span>
             </a>
           </p>
@@ -90,7 +95,7 @@ export default async function ClinicPage({ params }: Props) {
             addressLocality: area.city.name,
             streetAddress: c.address.line,
           },
-          openingHoursSpecification: c.hours.map((h) => ({
+          openingHoursSpecification: c.hours.length === 0 ? undefined : c.hours.map((h) => ({
             "@type": "OpeningHoursSpecification",
             dayOfWeek: h.days.filter((d) => d !== "祝").map((d) => DAY_MAP[d as keyof typeof DAY_MAP]),
             opens: h.open,

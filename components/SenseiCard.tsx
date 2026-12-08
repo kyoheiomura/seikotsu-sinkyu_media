@@ -23,6 +23,7 @@ export function SenseiCard({ s, headingLevel = "h3", priority, delay = 0 }: Prop
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           priority={priority}
+          style={{ objectPosition: s.photo.focus }}
           className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
         />
       </div>
@@ -38,7 +39,8 @@ export function SenseiCard({ s, headingLevel = "h3", priority, delay = 0 }: Prop
         <Heading className="font-sans text-[0.9375rem] font-medium tracking-[0.04em]">
           <Link href={`/sensei/${s.slug}/`} className="after:absolute after:inset-0 after:content-['']">
             {s.name}
-            <span className="sr-only">さんのインタビューを読む</span>
+            <span className="ml-0.5 text-[0.8em] font-normal">さん</span>
+            <span className="sr-only">のインタビューを読む</span>
           </Link>
           <span className="ml-2 text-xs font-normal text-sub">{s.typeLabel}</span>
         </Heading>
