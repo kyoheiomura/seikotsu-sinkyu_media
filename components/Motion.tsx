@@ -9,25 +9,56 @@
  */
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function SmoothScroll() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const prevPath = useRef(pathname);
+  const popped = useRef(false);
+
   useEffect(() => {
     if (reduced()) return;
     const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+    lenisRef.current = lenis;
     let raf = 0;
     const loop = (t: number) => {
       lenis.raf(t);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
+    // 戻る・進むのときは、ブラウザが元の位置に戻すのに任せる
+    const onPop = () => {
+      popped.current = true;
+    };
+    window.addEventListener("popstate", onPop);
     return () => {
+      window.removeEventListener("popstate", onPop);
       cancelAnimationFrame(raf);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // ページを移ったら、すぐにページの頭（# 付きならその場所）から始める。
+  // Lenis は前のページの位置を覚えているので、何もしないと途中から上へ流れて見える。
+  // 新しいページが描かれる前に動かす（useLayoutEffect）
+  useLayoutEffect(() => {
+    if (prevPath.current === pathname) return;
+    prevPath.current = pathname;
+    if (popped.current) {
+      popped.current = false;
+      return;
+    }
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    lenis.scrollTo(target ?? 0, { immediate: true, force: true });
+  }, [pathname]);
+
   return null;
 }
 
