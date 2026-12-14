@@ -63,7 +63,7 @@ export default async function ClinicPage({ params }: Props) {
                 : []),
             ["設備・対応", c.features.length ? c.features.join("・") : "特になし"],
             ...(c.insurance ? [["健康保険", c.insurance]] : []),
-            ["予約", [c.booking.phone && `電話 ${c.booking.phone}`, c.booking.url && "院のサイト", c.booking.line && "LINE"].filter(Boolean).join("／")],
+            ["予約", [c.booking.phone && `電話 ${c.booking.phone}`, c.booking.url && "院のサイト", c.booking.line && "LINE", c.booking.instagram && "InstagramのDM"].filter(Boolean).join("／")],
           ].map(([k, v]) => (
             <div key={k} className="grid gap-1 py-4 md:grid-cols-[10rem_1fr]">
               <dt className="text-sm font-bold text-sub">{k}</dt>

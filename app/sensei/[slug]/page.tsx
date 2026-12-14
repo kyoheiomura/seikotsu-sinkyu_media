@@ -141,6 +141,12 @@ export default async function SenseiPage({ params }: Props) {
                       <span className="sr-only">（新しいタブで開きます）</span>
                     </a>
                   )}
+                  {c.booking.instagram && (
+                    <a href={c.booking.instagram} target="_blank" rel="noopener" className="btn-outline">
+                      InstagramのDMで問い合わせる<span aria-hidden="true">↗</span>
+                      <span className="sr-only">（新しいタブで開きます）</span>
+                    </a>
+                  )}
                 </div>
               </section>
             ))}

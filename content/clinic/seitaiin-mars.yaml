@@ -1,0 +1,33 @@
+# 出典: エキテン https://www.ekiten.jp/shop_13442631/ と
+#       ホットペッパービューティー https://beauty.hotpepper.jp/kr/slnH000536624 の掲載（2026-12-01 確認）。
+#       院の独自サイトは見つからなかった。どちらも外部の掲載ページなので、公開前に金森さん本人に確認する。
+# 未確認: 祝日の扱い（掲載は「月・金 定休」とだけ）。
+# LINE と Instagram の DM でも予約を受けている（金森さんから 2026-12-14 に連絡）。
+#       リンクは LINE 公式アカウントのページ https://page.line.me/563fgzby で確認（住所・電話がこの院と一致。Instagram はそこからのリンク）。
+# 移転の予定あり（金森さんから 2026-12-01 に連絡）。移転したら、このファイルの住所・駅・時間を書き直す。
+#       記事の本文（content/sensei/kanamori-ryuichi.mdx）には地名を書いていないので、本文は直さなくてよい。
+slug: seitaiin-mars
+name: 整体院Mars
+nameKana: せいたいいんまーず
+kind: 整体院
+address:
+  prefSlug: saitama
+  citySlug: kawagoe
+  line: 脇田本町21-12
+  building: ウィステリア川越 403
+stations:
+  - line: JR川越線・東武東上線
+    name: 川越
+    walkMin: 5
+hours:
+  - days: [火, 水, 木, 土, 日]
+    open: "10:00"
+    close: "19:00"
+hoursNote: 18:30が最終受付。月曜・金曜は休み。完全予約制。駐車1台
+booking:
+  phone: 090-8166-5930
+  url: https://beauty.hotpepper.jp/kr/slnH000536624
+  line: https://page.line.me/563fgzby
+  instagram: https://www.instagram.com/mars_kawagoe/
+features: [個室, 駐車場, 子連れ相談可]
+verifiedAt: 2026-12-01

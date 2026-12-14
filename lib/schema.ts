@@ -147,8 +147,10 @@ export const ClinicSchema = z
         phone: z.string().regex(/^[0-9-]+$/, "数字とハイフンで書く").optional(),
         url: z.url().optional(),
         line: z.url().optional(),
+        // url とは別に、Instagram の DM でも受け付けている院だけ書く
+        instagram: z.url().optional(),
       })
-      .refine((b) => b.phone || b.url || b.line, "予約の窓口を1つ以上書く"),
+      .refine((b) => b.phone || b.url || b.line || b.instagram, "予約の窓口を1つ以上書く"),
     features: z.array(z.enum(FEATURES)).default([]),
     insurance: z.enum(INSURANCE).optional(),
     verifiedAt: z.coerce.date(),
